@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<!--
+Layout, colours and icon font are derived from SUchedule
+(https://github.com/aburakayaz/suchedule), used under the MIT License:
+
+MIT License
+
+Copyright (c) 2018 Adnan Burak Ayaz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUplan Spring 2027</title>
+<meta name="claude:search" content="Weekly course schedule builder for Sabancı University, Spring 2026-2027. Search courses by name or instructor, pick sections, recitations and labs, see them on a Monday to Friday timetable, spot clashes and copy the CRNs. Dark blue course list on the left, striped timetable on the right, in the format of SUchedule.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+@font-face{font-family:fontello;src:url(data:font/woff2;base64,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) format('woff2')}
+:root{color-scheme:light;--navy:#004288;--deep:#031926;--blue:#2f6fb0;--head:#3f7a98;--paper:#F0EDEE;--ink:#011627}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{display:grid;grid-template:auto minmax(0,1fr)/clamp(290px,38vw,400px) minmax(0,1fr);background:var(--paper);color:var(--ink);font:16px/1.3 Roboto,Arial,sans-serif;overflow:hidden}
+body.hide-menu{grid-template-columns:0 minmax(0,1fr)}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid #ffb703;outline-offset:-2px}
+[hidden]{display:none!important}
+.i::before{font-family:fontello;display:inline-block;width:1em;margin:0 .2em;text-align:center;line-height:1}
+.copy::before{content:'\e800'}.right::before{content:'\e801'}.cal::before{content:'\e802'}.trash::before{content:'\e803'}
+.x::before{content:'\e804'}.down::before{content:'\e806'}.help::before{content:'\e807'}.menu::before{content:'\f0c9'}
+
+header{grid-column:span 2;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;min-height:50px;padding:0 10px;background:var(--navy);color:#fff}
+h1{margin:0;font-size:30px;line-height:50px}
+#term{margin-right:auto;font-size:15px;color:#d5e5f5}
+header button{font-size:18px;height:44px;white-space:nowrap}
+header button:hover{color:#ccc}
+
+#menu{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;background:var(--deep);padding:10px 0 0 10px}
+.hide-menu #menu>:not(#toggle){visibility:hidden}
+.hide-menu #menu{padding:0}
+#toggle{position:absolute;left:100%;top:0;width:40px;height:40px;background:rgba(0,0,0,.75);color:#fff;font-size:28px;display:grid;place-items:center}
+#search{display:flex;height:44px;margin-right:10px;flex:none}
+#q{flex:1;border:0;border-radius:0;padding:10px;background:#fff}
+#cat{border:0;border-radius:0;padding:0 6px;background:var(--blue);color:#fff;cursor:pointer}
+#cat option{background:#fff;color:#000}
+#days{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:#fff;margin-right:10px;flex:none}
+#days>span{flex:1;white-space:nowrap}
+#days label{position:relative;cursor:pointer;font:14px/1 monospace;text-transform:uppercase;user-select:none}
+#days input{position:absolute;opacity:0;inset:0;margin:0}
+#days b{display:block;font-weight:400;padding:9px 6px;box-shadow:inset 0 -3px var(--blue)}
+#days :checked+b{background:var(--blue)}
+#days :focus-visible+b{outline:3px solid #ffb703}
+#list{flex:1;overflow-y:scroll;padding:2px 10px 20px 0;scrollbar-color:#9aa3a9 transparent}
+#list>p{color:#c3ced6;margin:12px 4px}
+.course{background:var(--paper);margin-bottom:10px;content-visibility:auto;contain-intrinsic-size:auto 42px}
+.course>button{display:flex;justify-content:space-between;width:100%;padding:11px 10px}
+.course>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.open>button span{white-space:normal}
+.course>button.picked span{font-weight:700}
+.info{padding:0 10px 10px}.info:empty{display:none}.course>button i{flex:none;font-style:normal}
+.info h3{margin:10px 0 5px;font-size:16px;font-weight:400}
+.info h3 em{font-style:normal;color:#9c2f00}
+.sec{display:flex;align-items:center;gap:10px;background:#fff;margin-bottom:5px;padding:6px;cursor:pointer}
+.sec>div:first-child{flex:1}
+.tag{display:flex;font:13px/20px monospace}
+.tag b{border:1px solid #173A6A;padding:0 6px;font-size:15px;line-height:18px}
+.tag a{background:#173A6A;color:#fff;padding:0 8px;text-decoration:none}
+.tag a:hover{color:#93f8f0}
+.tag a::after{content:'\f14c';font-family:fontello;margin-left:4px}
+.tag i{font-style:normal;margin-left:8px;color:#555}
+.sec p{margin:5px 0;font-size:15px;font-weight:500}
+.sec small{display:block;font:14px/1.3 monospace;color:#5a5a5a}
+.box{flex:none;width:40px;height:40px;border:1px solid gray;font-size:36px;line-height:34px;text-align:center;color:#5f9410}
+.sec[aria-pressed=true] .box::after{content:'\2714\FE0E'}
+
+main{overflow:auto;display:flex;flex-direction:column}
+table{table-layout:fixed;border-spacing:0;flex:1;width:100%;min-width:640px}
+thead tr{height:40px}
+th{position:sticky;top:0;z-index:1;background:var(--head);color:#fff;font-weight:500}
+th:nth-child(even){background:#376c87}
+tbody tr:nth-child(odd){background:rgba(0,0,0,.15)}
+tbody td:nth-child(even){background:rgba(0,0,0,.1)}
+tr>:first-child{width:50px;text-align:center}
+td:first-child{font-weight:500;font-size:15px;position:sticky;left:0;background:var(--paper)}
+tbody tr:nth-child(odd) td:first-child{background:#cecacb}
+td{height:46px;text-align:center;padding:2px}
+tbody td.sel{background:rgba(0,69,247,.4)}
+tbody td.hot{background:rgba(181,247,90,.6)}
+tbody td.bad{background:rgba(247,46,52,.5)}
+.chip{display:inline-flex;align-items:center;max-width:100%;margin:2px;color:#fff}
+.chip button{padding:6px 2px 6px 6px;font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+.chip .x{padding:6px 3px;font-size:13px}
+.chip .x:hover::before{animation:shake .1s linear infinite alternate}
+@keyframes shake{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+#none{position:sticky;left:0;padding:8px 10px;background:#d9d5d7}
+#none .chip button{padding-block:4px}
+
+#notes{position:fixed;right:0;bottom:0;z-index:9;width:min(320px,100%);max-height:100%;overflow:auto;padding:10px;font:15px/1.4 Consolas,Menlo,monospace}
+.note{background:rgba(0,0,0,.92);color:#d3dada;padding:10px;margin-top:12px}
+.note h2{display:flex;justify-content:space-between;margin:0;font-size:16px}
+.note p{margin:10px 0;overflow-wrap:anywhere}
+.note a{color:#9fd0ff}
+.note pre{white-space:pre-wrap;user-select:all;margin:10px 0}
+.note>button{display:block;width:100%;border:1px solid;text-align:center;padding:9px;margin-top:12px}
+.note button:hover{color:#fff}
+@media(max-width:1000px){#days>span{flex-basis:100%}}
+@media(max-width:640px){
+ body{grid-template-columns:80vw minmax(0,1fr)}
+ h1{font-size:25px;line-height:42px}#term{font-size:13px}header button{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <h1>SUplan</h1>
+ <span id="term">Spring 2026–2027, Feb 15 – May 28</span>
+ <button id="about" class="i help" aria-label="About"></button>
+ <button id="clear" class="i trash">Clear</button>
+ <button id="copy" class="i copy">Copy CRN</button>
+</header>
+<div id="menu">
+ <button id="toggle" class="i menu" aria-label="Show or hide course list" aria-expanded="true"></button>
+ <div id="search"><input id="q" type="search" placeholder="Search for" aria-label="Search for" autocomplete="off"><select id="cat" aria-label="Search in"><option value="name">Course Name</option><option value="by">Instructor</option></select></div>
+ <div id="days"><span class="i cal">Filter By Day</span></div>
+ <div id="list"><p>Loading courses…</p></div>
+</div>
+<main>
+ <table><thead><tr><th>-</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr></thead><tbody id="grid"></tbody></table>
+ <div id="none" hidden></div>
+</main>
+<div id="notes" aria-live="polite"></div>
+
+<script>
+{
+const TERM='202602', KEY='suplan-'+TERM, SNAP='December 27, 2026';
+const INFO=`https://suis.sabanciuniv.edu/prod/bwckschd.p_disp_detail_sched?term_in=${TERM}&crn_in=`;
+const DAY=['Mon','Tue','Wed','Thu','Fri'], KIND={'':'Sections',L:'Labs (L)',R:'Recitations (R)',D:'Discussions (D)'}, ROWS=12;
+const COLORS=['#1b7a98','#b14f16','#874E4C','#32485C','#765285','#351C4D','#5b5480','#4f6a3d','#a83e3d','#2f7d49','#323339','#AB3E16','#48120E','#8a5a38','#4d6272','#8c4a5c'];
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const fold=s=>s.toLocaleLowerCase('en').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const hours=(s,n)=>`${pad(s+8)}:40-${pad(s+8+n)}:30`;
+
+let courses=[], byCrn=new Map(), picked=new Set(), colors=new Map(), open=null, alone=false;
+
+$('days').insertAdjacentHTML('beforeend',DAY.map((d,i)=>`<label><input type="checkbox" id="day${i}" checked><b>${d}</b></label>`).join(''));
+$('grid').innerHTML=Array.from({length:ROWS},(_,r)=>`<tr><td>${pad(r+8)}:40</td>${DAY.map((_,d)=>`<td data-c="${d}-${r}"></td>`).join('')}</tr>`).join('');
+const cells=[...document.querySelectorAll('td[data-c]')], cell=(d,r)=>cells[r*5+d];
+
+/* ---------- selection ---------- */
+const label=s=>`${s.course.code.replace(' ','')}${s.type} - ${s.group}`;
+const slots=s=>s.meet.flatMap(([d,a,n,,dates])=>Array.from({length:n},(_,k)=>({d,r:a+k,dates})));
+const day=t=>{const [m,d]=t.split(' ');return ['Feb','Mar','Apr','May'].indexOf(m)*40+ +d};
+const overlap=(a,b)=>{const f=x=>(x||'Feb 15 – May 28').split(' – ').map(day),[p,q]=f(a),[u,v]=f(b);return p<=v&&u<=q};
+const chosen=c=>c.parts.map(p=>p.sections.find(s=>picked.has(s.crn)));
+function clash(s){ // slots of s taken by a section that s would not replace
+  const others=[...picked].map(k=>byCrn.get(k)).filter(o=>o!==s&&!(o.course===s.course&&o.type===s.type)).flatMap(slots);
+  return new Set(slots(s).filter(x=>others.some(o=>o.d===x.d&&o.r===x.r&&overlap(o.dates,x.dates))).map(x=>x.d+'-'+x.r));
+}
+function pick(crn){
+  const s=byCrn.get(crn);
+  if(picked.has(crn)) picked.delete(crn);
+  else{
+    s.part.sections.forEach(o=>picked.delete(o.crn)); picked.add(crn);
+    if(!colors.has(s.course)){const used=new Set(colors.values());colors.set(s.course,COLORS.find(c=>!used.has(c))||COLORS[colors.size%COLORS.length])}
+  }
+  if(!chosen(s.course).some(Boolean)) colors.delete(s.course);
+  changed();
+}
+function changed(){
+  try{localStorage.setItem(KEY,[...picked].join(','))}catch{}
+  drawGrid(); drawPicked(); if(open) drawInfo(open);
+}
+
+/* ---------- timetable ---------- */
+const chip=s=>`<span class="chip" style="background:${colors.get(s.course)}"><button data-show="${s.crn}" title="${esc(s.course.name)}">${esc(label(s))}</button><button class="i x" data-drop="${s.crn}" aria-label="Remove ${esc(label(s))}"></button></span>`;
+function drawGrid(){
+  const at={}, free=[];
+  for(const k of picked){const s=byCrn.get(k); if(!s.meet.length) free.push(s); for(const x of slots(s)) (at[x.d+'-'+x.r]??=[]).push([s,x.dates])}
+  for(const c of cells){
+    const l=at[c.dataset.c]||[];
+    c.innerHTML=[...new Set(l.map(x=>x[0]))].map(chip).join('');
+    c.dataset.bad=l.some(([s,a],i)=>l.slice(i+1).some(([o,b])=>o!==s&&overlap(a,b)))?1:'';
+  }
+  $('none').hidden=!free.length; $('none').innerHTML='No scheduled time: '+free.map(chip).join('');
+  tint();
+}
+function tint(hover){
+  const sel=new Set(), hot=new Map();
+  if(open&&chosen(open).some(s=>!s)) chosen(open).forEach(s=>s&&slots(s).forEach(x=>sel.add(x.d+'-'+x.r)));
+  if(hover){const bad=clash(hover); slots(hover).forEach(x=>{const k=x.d+'-'+x.r;hot.set(k,bad.has(k))})}
+  for(const c of cells){const k=c.dataset.c; c.className=hot.has(k)?(hot.get(k)?'bad':'hot'):c.dataset.bad?'bad':sel.has(k)?'sel':''}
+}
+
+/* ---------- course list ---------- */
+const filter=()=>({q:fold($('q').value.trim()),cat:$('cat').value,days:DAY.map((_,i)=>$('day'+i).checked)});
+const fits=(s,f)=>s.meet.every(m=>f.days[m[0]])&&(f.cat==='name'||!f.q||s.fold.includes(f.q));
+function visible(c,f){
+  if(f.cat==='name'){if(f.q&&!c.fold.includes(f.q)&&!c.tight.includes(f.q.replace(/\s+/g,''))) return false}
+  else if(f.q&&!c.parts.some(p=>p.sections.some(s=>s.fold.includes(f.q)))) return false;
+  return f.cat==='by'&&f.q ? c.parts.some(p=>p.sections.some(s=>fits(s,f))) : c.parts.every(p=>p.sections.some(s=>fits(s,f)));
+}
+function drawList(){
+  const f=filter(); let n=0;
+  for(const c of courses){const v=alone?c===open:visible(c,f); c.el.hidden=!v; n+=v}
+  $('empty').hidden=n>0;
+}
+function drawInfo(c){
+  const f=filter(), info=c.el.lastElementChild;
+  info.innerHTML=c.parts.map(p=>{
+    const l=p.sections.filter(s=>alone||picked.has(s.crn)||fits(s,f)), miss=chosen(c).some(Boolean)&&!p.sections.some(s=>picked.has(s.crn));
+    return l.length?`<h3>${KIND[p.type]}${miss?' <em>pick one</em>':''}</h3>`+l.map(s=>`<div class="sec" role="button" tabindex="0" data-crn="${s.crn}" aria-pressed="${picked.has(s.crn)}"><div>
+<div class="tag"><b>${esc(s.group)}</b><a href="${INFO+s.crn}" target="_blank" rel="noopener">info</a><i>${s.crn}</i></div>
+<p>${esc(s.by||'Instructor not announced')}</p>
+${s.meet.map(m=>`<small>${DAY[m[0]]} ${hours(m[1],m[2])} ${esc(m[3]||'room TBA')}${m[4]?' ('+esc(m[4])+')':''}</small>`).join('')||'<small>No scheduled time</small>'}
+</div><div class="box"></div></div>`).join(''):''}).join('');
+}
+function drawPicked(){for(const c of courses) c.el.firstElementChild.classList.toggle('picked',chosen(c).some(Boolean))}
+function show(c){
+  if(open){open.el.classList.remove('open'); open.el.lastElementChild.innerHTML=''; mark(open,false)}
+  open=c;
+  if(c){c.el.classList.add('open'); drawInfo(c); mark(c,true)}
+  tint();
+}
+function mark(c,on){const b=c.el.firstElementChild,i=b.lastElementChild; b.setAttribute('aria-expanded',on); i.className='i '+(on?(alone?'x':'down'):'right')}
+function endAlone(){if(!alone) return; alone=false; show(null); drawList()}
+function menu(on){document.body.classList.toggle('hide-menu',!on); $('toggle').setAttribute('aria-expanded',on)}
+
+/* ---------- notes ---------- */
+function note(id,title,html,button,act){
+  $('n-'+id)?.remove();
+  const n=document.createElement('div'); n.className='note'; n.id='n-'+id;
+  n.innerHTML=`<h2>${title}<button class="i x" aria-label="Close"></button></h2>${html}${button?`<button>${button}</button>`:''}`;
+  n.querySelector('h2 button').onclick=()=>n.remove();
+  if(button) n.lastElementChild.onclick=()=>{n.remove(); act?.()};
+  $('notes').append(n); return n;
+}
+const about=()=>note('about','About (?)',`<p>Build your Spring 2026–2027 week: open a course, tick a section, then copy the CRNs for registration.</p>
+<p>Course list taken from the Sabancı University Dynamic Schedule on ${SNAP}. Times, rooms and instructors can still change, so check “info” before you register.</p>
+<p>Unofficial page, not run by Sabancı University. Based on <a href="https://aburakayaz.github.io/suchedule/" target="_blank" rel="noopener">SUchedule</a> by Adnan Burak Ayaz (MIT License).</p>`,'Got it');
+
+/* ---------- events ---------- */
+$('list').addEventListener('click',e=>{
+  const s=e.target.closest('.sec'), h=e.target.closest('.course>button');
+  if(e.target.closest('a')) return;
+  if(s){const k=s.dataset.crn; pick(k); document.querySelector(`.sec[data-crn="${k}"]`)?.focus({preventScroll:true})}
+  else if(h){const c=courses[h.parentNode.dataset.n]; alone?endAlone():show(open===c?null:c)}
+});
+$('list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.sec')){e.preventDefault();e.target.click()}});
+const hover=e=>tint(byCrn.get(e.target.closest?.('.sec')?.dataset.crn));
+$('list').addEventListener('mouseover',hover); $('list').addEventListener('focusin',e=>e.target.matches(':focus-visible')&&hover(e)); $('list').addEventListener('mouseleave',()=>tint());
+document.querySelector('main').addEventListener('click',e=>{
+  const d=e.target.closest('[data-drop]'), s=e.target.closest('[data-show]');
+  if(d) pick(d.dataset.drop);
+  if(s){show(null); alone=true; show(byCrn.get(s.dataset.show).course); drawList(); menu(true); $('list').scrollTop=0}
+});
+const refilter=()=>{alone=false; show(null); drawList(); $('list').scrollTop=0};
+$('q').addEventListener('input',refilter); $('cat').addEventListener('change',refilter); $('days').addEventListener('change',refilter);
+$('toggle').onclick=()=>menu(document.body.classList.contains('hide-menu'));
+$('about').onclick=about;
+$('clear').onclick=()=>note('clear','Are You Sure?','<p>Are you sure you want to clear your schedule?</p>','Yes, I am pretty sure.',()=>{picked.clear();colors.clear();changed()});
+$('copy').onclick=async()=>{
+  if(!picked.size) return note('copied','Nothing To Copy','<p>Tick a section first.</p>','OK');
+  const t=[...picked].map(k=>`${label(byCrn.get(k))}: ${k}`).sort().join('\n');
+  try{await navigator.clipboard.writeText(t); const n=note('copied','Copied!','<p>Paste anywhere to see your CRNs.</p>'); setTimeout(()=>n.remove(),2500)}
+  catch{note('copied',"Couldn't Copy",`<p>Select and copy these yourself:</p><pre>${esc(t)}</pre>`,'OK')}
+};
+addEventListener('keyup',e=>{if(e.key==='Escape'){if(alone) endAlone(); else if($('q').value){$('q').value=''; refilter()}}});
+
+/* ---------- start ---------- */
+function start(state){
+  fetch('courses.json').then(r=>{if(!r.ok) throw r.status; return r.json()}).then(data=>{
+    courses=data;
+    courses.forEach(c=>{c.fold=fold(c.code+' - '+c.name); c.tight=c.fold.replace(/\s+/g,'');
+      c.parts.forEach(p=>p.sections.forEach(s=>{Object.assign(s,{course:c,part:p,type:p.type,fold:fold(s.by)}); byCrn.set(s.crn,s)}))});
+    $('list').innerHTML=courses.map((c,i)=>`<div class="course" data-n="${i}"><button aria-expanded="false" title="${esc(c.name)}"><span>${esc(c.code)} - ${esc(c.name)}</span><i class="i right"></i></button><div class="info"></div></div>`).join('')+'<p id="empty" hidden>No courses match. Change the search or turn a day back on.</p>';
+    document.querySelectorAll('.course').forEach((el,i)=>courses[i].el=el);
+    let saved=''; try{saved=localStorage.getItem(KEY)||''; if(!localStorage.getItem(KEY+'-seen')){localStorage.setItem(KEY+'-seen','1'); about()}}catch{about()}
+    if(state?.q!==undefined){$('q').value=state.q; $('cat').value=state.cat; state.days.forEach((v,i)=>$('day'+i).checked=v)}
+    saved.split(',').forEach(k=>byCrn.has(k)&&!picked.has(k)&&pick(k));
+    drawGrid(); drawList();
+  }).catch(()=>{$('list').innerHTML='<p>The course list did not load. Reload the page to try again.</p>'});
+}
+window.claude?.hot?.snapshot?.(()=>({q:$('q').value,cat:$('cat').value,days:DAY.map((_,i)=>$('day'+i).checked)}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
